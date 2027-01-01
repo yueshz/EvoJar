@@ -115,7 +115,7 @@ footer{margin-top:18px;font-size:12px;color:var(--muted);text-align:center}
    <select id="speed" aria-label="Speed">
     <option value="1">1×</option><option value="4">4×</option><option value="16" selected>16×</option><option value="64">64×</option><option value="max" data-i18n="fast">Fast-forward</option>
    </select>
-   <button class="btn" id="toDepth" data-i18n="toDepth">Run to depth 10</button>
+   <button class="btn" id="toDepth" data-i18n="toDepth">Run to depth 50</button>
    <div class="seg" id="modeSeg" role="group">
     <button data-mode="sel" class="on" data-i18n="selection">Selection</button>
     <button data-mode="neu" data-i18n="neutral">Neutral</button>
@@ -302,9 +302,9 @@ function bottle({seed='2026',neutral=false,initial=700,angle=90,mutation=.5,foun
 "use strict";
 /* ======================= UI text (English first, Chinese toggle) ======================= */
 const I18N={
-en:{intro:"<p><b>What is this?</b> A tiny computer experiment about evolution. Each blob on the screen is a simple \"cell\" with one mouth. Cells cannot see or chase food. They just drift around, and food is eaten only if it happens to hit the mouth from the front.</p><p>Cells that eat more have more children, and children inherit their parent's shape with small random changes. No one tells the cells what shape to have.</p><p><b>The question:</b> will the shape change on its own? It does: over generations, the mouth tends to end up on the tip of a bump, where the cell's own body blocks it less. The <b class='n'>neutral</b> group, where parents are picked at random regardless of eating, shows no such trend. Press <i>Side by side</i> and <i>Run to depth 10</i> to watch it happen.</p>",
+en:{intro:"<p><b>What is this?</b> A tiny computer experiment about evolution. Each blob on the screen is a simple \"cell\" with one mouth. Cells cannot see or chase food. They just drift around, and food is eaten only if it happens to hit the mouth from the front.</p><p>Cells that eat more have more children, and children inherit their parent's shape with small random changes. No one tells the cells what shape to have.</p><p><b>The question:</b> will the shape change on its own? It does: over generations, the mouth tends to end up on the tip of a bump, where the cell's own body blocks it less. The <b class='n'>neutral</b> group, where parents are picked at random regardless of eating, shows no such trend. Press <i>Side by side</i> and <i>Run to depth 50</i> to watch it happen (a few minutes on a phone). A single run is noisy; the conclusion comes from dozens of independent populations.</p>",
  title:"Bottle Chronicle",tagline:"A minimal artificial-life model: cells that eat only through one fixed mouth.",
- play:"Play",pause:"Pause",fast:"Fast-forward",toDepth:"Run to depth 10",selection:"Selection",neutral:"Neutral",both:"Side by side",reset:"Reset",
+ play:"Play",pause:"Pause",fast:"Fast-forward",toDepth:"Run to depth 50",selection:"Selection",neutral:"Neutral",both:"Side by side",reset:"Reset",
  cones:"Capture cones",seed:"Seed",angle:"Capture angle",food:"Food particles",mutation:"Mutation probability",
  paramNote:"Changing the seed or a parameter starts a new run. Defaults match the paper: 48 cells, 700 food, 90° capture angle, mutation 0.5.",
  tapHint:"Tap a cell to inspect",cDepth:"Mean lineage depth",cPop:"Population",cMouth:"Mean mouth ratio (r₀ / r̄)",cAcc:"Frontal accessibility (±90°)",
@@ -323,10 +323,10 @@ en:{intro:"<p><b>What is this?</b> A tiny computer experiment about evolution. E
 "<li>Under selection, the mouth evolves onto a protrusion, and 29 of 30 selection populations ended above the neutral mean. Only the mouth region converges; the rest of the body stays diverse.</li>"+
 "<li>The advantage comes from avoiding self-shielding: a mouth on a protrusion is less often blocked by the cell's own body. When only the mouth is moved on frozen evolved bodies, the advantage disappears if it is placed elsewhere, and it also disappears when the body no longer blocks food.</li>"+
 "<li>A wider capture angle makes selection clear more space around the mouth. In a prespecified confirmatory experiment (160 new populations, capture angle × food density), widening the angle from 60° to 180° increased the selection effect on ±90° accessibility by +0.173 (95% CI 0.109 to 0.237, permutation p &lt; 0.0001), similarly at both food densities.</li></ol></div></div>"+
-"<p>Try it: choose <i>Side by side</i> and press <i>Run to depth 10</i>, then compare the galleries. Then change the capture angle and watch the frontal accessibility. A single run is an illustration; the findings above come from many independent populations. The model is conceptual and is not compared with real organisms here.</p>"},
-zh:{intro:"<p><b>这是什么？</b>一个关于“进化”的小型电脑实验。屏幕上每个小团块是一个简单的“细胞”，它只有一张嘴。细胞看不见食物，也不会追食物，只是随机漂来漂去，食物恰好从正前方碰到嘴才能吃到。</p><p>吃得多的细胞生的后代多，后代会继承父母的形状，并带一点随机的小变化。没有人规定细胞应该长成什么样子。</p><p><b>我们想看：</b>形状会不会自己变？结果是会的：一代代下来，嘴往往会长到一个凸起的尖端上，这样不容易被自己的身体挡住。作为对照的<b class='n'>中性组</b>随机挑选父母、跟吃没吃到无关，就没有这种趋势。点<i>并排对比</i>，再点<i>跑到深度 10</i>，就能亲眼看到这个过程。</p>",
+"<p>Try it: choose <i>Side by side</i> and press <i>Run to depth 50</i>, then compare the galleries. Then change the capture angle and watch the frontal accessibility. A single run is an illustration; the findings above come from many independent populations. The model is conceptual and is not compared with real organisms here.</p>"},
+zh:{intro:"<p><b>这是什么？</b>一个关于“进化”的小型电脑实验。屏幕上每个小团块是一个简单的“细胞”，它只有一张嘴。细胞看不见食物，也不会追食物，只是随机漂来漂去，食物恰好从正前方碰到嘴才能吃到。</p><p>吃得多的细胞生的后代多，后代会继承父母的形状，并带一点随机的小变化。没有人规定细胞应该长成什么样子。</p><p><b>我们想看：</b>形状会不会自己变？结果是会的：一代代下来，嘴往往会长到一个凸起的尖端上，这样不容易被自己的身体挡住。作为对照的<b class='n'>中性组</b>随机挑选父母、跟吃没吃到无关，就没有这种趋势。点<i>并排对比</i>，再点<i>跑到深度 50</i>，就能亲眼看到这个过程（手机上大约需要几分钟）。注意：单次运行有随机性，结论来自几十个独立种群的统计。</p>",
  title:"瓶中纪",tagline:"一个极简的人工生命模型：细胞只能通过一个固定的嘴进食。",
- play:"开始",pause:"暂停",fast:"快进",toDepth:"跑到深度 10",selection:"选择组",neutral:"中性组",both:"并排对比",reset:"重开",
+ play:"开始",pause:"暂停",fast:"快进",toDepth:"跑到深度 50",selection:"选择组",neutral:"中性组",both:"并排对比",reset:"重开",
  cones:"捕获锥",seed:"种子",angle:"捕获角",food:"食物数量",mutation:"突变概率",
  paramNote:"更改种子或参数会重新开始。默认值与论文一致：48 个细胞、700 个食物、捕获角 90°、突变概率 0.5。",
  tapHint:"点击细胞查看详情",cDepth:"平均谱系深度",cPop:"种群数量",cMouth:"平均嘴比（r₀ / r̄）",cAcc:"前方可达性（±90°）",
@@ -345,7 +345,7 @@ zh:{intro:"<p><b>这是什么？</b>一个关于“进化”的小型电脑实�
 "<li>在选择作用下，嘴会演化到一个突起上，30 个选择组种群中有 29 个最终高于中性组均值。只有嘴附近的形态趋同，身体其余部分仍然多样。</li>"+
 "<li>这种优势来自避免自身遮挡：长在突起上的嘴更少被细胞自己的身体挡住。在冻结的演化身体上只移动嘴的位置，嘴放到别处后优势消失；身体不再阻挡食物时，优势也随之消失。</li>"+
 "<li>捕获角越宽，选择把嘴周围清理得越开阔。在预先设定的确认性实验中（160 个新种群，捕获角 × 食物密度交叉），捕获角从 60° 加宽到 180°，使选择对 ±90° 可达性的效应增加了 +0.173（95% CI 0.109 至 0.237，置换检验 p &lt; 0.0001），两种食物密度下结果相近。</li></ol></div></div>"+
-"<p>试一试：选择<i>并排对比</i>，点击<i>跑到深度 10</i>，然后比较两边的画廊。再改变捕获角，观察前方可达性的变化。单次运行只是示意，上述结论来自许多独立种群。本模型是概念性模型，这里没有与真实生物进行比较。</p>"}
+"<p>试一试：选择<i>并排对比</i>，点击<i>跑到深度 50</i>，然后比较两边的画廊。再改变捕获角，观察前方可达性的变化。单次运行只是示意，上述结论来自许多独立种群。本模型是概念性模型，这里没有与真实生物进行比较。</p>"}
 };
 let lang="en";
 const t=k=>I18N[lang][k];
@@ -580,7 +580,7 @@ $("lang-zh").onclick=()=>{lang="zh";applyLang()};
 $("play").onclick=()=>{playing=!playing;updatePlay()};
 $("speed").onchange=e=>{speed=e.target.value};
 $("reset").onclick=()=>{reset()};
-$("toDepth").onclick=()=>{target=10;playing=true;$("progress").classList.add("on");updatePlay()};
+$("toDepth").onclick=()=>{target=50;playing=true;$("progress").classList.add("on");updatePlay()};
 $("cones").onclick=()=>{cones=!cones;$("cones").classList.toggle("on",cones);drawAll(true)};
 $("modeSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{params.mode=b.dataset.mode;$("modeSeg").querySelectorAll("button").forEach(q=>q.classList.toggle("on",q===b));reset()});
 $("seed").onchange=e=>{params.seed=e.target.value.trim()||"4101";reset()};
